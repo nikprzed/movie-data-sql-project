@@ -15,7 +15,6 @@ A movie data analytics project built with MySQL and data collected from a public
 - MySQL
 - MySQL Workbench
 - Python
-- REST API
 - SQL
 
 ## Project Status
