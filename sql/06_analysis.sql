@@ -40,7 +40,8 @@ SELECT
     b.genres,
     COUNT(*) AS movie_count
 FROM stg_title_basics AS b
-WHERE b.genres IS NOT NULL
+WHERE b.titleType = 'movie'
+    AND b.genres IS NOT NULL
     AND b.genres != '\\N'
 GROUP BY b.genres
 ORDER BY movie_count DESC
@@ -48,16 +49,19 @@ LIMIT 10;
 
 
 -- 4. Directors with the most movies
+-- 4. Directors with the most movies
 SELECT
     c.directors,
     COUNT(*) AS movie_count
 FROM stg_title_crew AS c
-WHERE c.directors IS NOT NULL
+JOIN stg_title_basics AS b
+    ON c.tconst = b.tconst
+WHERE b.titleType = 'movie'
+    AND c.directors IS NOT NULL
     AND c.directors != '\\N'
 GROUP BY c.directors
 ORDER BY movie_count DESC
 LIMIT 10;
-
 
 -- 5. Movies with ratings above the average
 SELECT
