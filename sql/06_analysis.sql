@@ -14,8 +14,9 @@ SELECT
 FROM stg_title_basics AS b
 JOIN stg_title_ratings AS r
     ON b.tconst = r.tconst
-WHERE r.numVotes >= 10000
-ORDER BY r.averageRating DESC
+WHERE b.titleType = 'movie'
+    AND r.numVotes >= 10000
+ORDER BY r.averageRating DESC, r.numVotes DESC
 LIMIT 10;
 
 
