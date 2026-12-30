@@ -28,7 +28,8 @@ SELECT
 FROM stg_title_basics AS b
 JOIN stg_title_ratings AS r
     ON b.tconst = r.tconst
-WHERE b.startYear IS NOT NULL
+WHERE b.titleType = 'movie'
+    AND b.startYear IS NOT NULL
     AND b.startYear != '\\N'
     AND r.numVotes >= 1000
 GROUP BY decade
@@ -48,7 +49,6 @@ ORDER BY movie_count DESC
 LIMIT 10;
 
 
--- 4. Directors with the most movies
 -- 4. Directors with the most movies
 SELECT
     c.directors,
@@ -71,10 +71,14 @@ SELECT
 FROM stg_title_basics AS b
 JOIN stg_title_ratings AS r
     ON b.tconst = r.tconst
-WHERE r.averageRating > (
-    SELECT AVG(averageRating)
-    FROM stg_title_ratings
-)
+WHERE b.titleType = 'movie'
+    AND r.averageRating > (
+        SELECT AVG(r2.averageRating)
+        FROM stg_title_basics AS b2
+        JOIN stg_title_ratings AS r2
+            ON b2.tconst = r2.tconst
+        WHERE b2.titleType = 'movie'
+    )
     AND r.numVotes >= 1000
 ORDER BY r.averageRating DESC
 LIMIT 20;
