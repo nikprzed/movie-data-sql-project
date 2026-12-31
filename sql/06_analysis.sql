@@ -14,8 +14,7 @@ SELECT
 FROM stg_title_basics AS b
 JOIN stg_title_ratings AS r
     ON b.tconst = r.tconst
-WHERE b.titleType = 'movie'
-    AND r.numVotes >= 10000
+WHERE r.numVotes >= 10000
 ORDER BY r.averageRating DESC, r.numVotes DESC
 LIMIT 10;
 
@@ -28,8 +27,7 @@ SELECT
 FROM stg_title_basics AS b
 JOIN stg_title_ratings AS r
     ON b.tconst = r.tconst
-WHERE b.titleType = 'movie'
-    AND b.startYear IS NOT NULL
+WHERE b.startYear IS NOT NULL
     AND b.startYear != '\\N'
     AND r.numVotes >= 1000
 GROUP BY decade
@@ -41,8 +39,7 @@ SELECT
     b.genres,
     COUNT(*) AS movie_count
 FROM stg_title_basics AS b
-WHERE b.titleType = 'movie'
-    AND b.genres IS NOT NULL
+WHERE b.genres IS NOT NULL
     AND b.genres != '\\N'
 GROUP BY b.genres
 ORDER BY movie_count DESC
@@ -69,13 +66,11 @@ SELECT
 FROM stg_title_basics AS b
 JOIN stg_title_ratings AS r
     ON b.tconst = r.tconst
-WHERE b.titleType = 'movie'
-    AND r.averageRating > (
+WHERE r.averageRating > (
         SELECT AVG(r2.averageRating)
         FROM stg_title_basics AS b2
         JOIN stg_title_ratings AS r2
             ON b2.tconst = r2.tconst
-        WHERE b2.titleType = 'movie'
     )
     AND r.numVotes >= 1000
 ORDER BY r.averageRating DESC

@@ -48,4 +48,4 @@ The results are based on director credits available in `title.principals`. They 
 
 The analysis queries are defined in `sql/06_analysis.sql`.
 
-Query results are exported as CSV files and stored in the `results/` directory. Further findings and conclusions will be added as the remaining queries are executed and analysed.
+Query results are exported as CSV files and stored in the `results/` directory. All six queries have been executed.
