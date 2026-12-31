@@ -51,15 +51,13 @@ LIMIT 10;
 
 -- 4. Directors with the most movies
 SELECT
-    c.directors,
-    COUNT(*) AS movie_count
-FROM stg_title_crew AS c
-JOIN stg_title_basics AS b
-    ON c.tconst = b.tconst
-WHERE b.titleType = 'movie'
-    AND c.directors IS NOT NULL
-    AND c.directors != '\\N'
-GROUP BY c.directors
+    n.primaryName AS director_name,
+    COUNT(DISTINCT p.tconst) AS movie_count
+FROM stg_title_principals AS p
+JOIN stg_name_basics AS n
+    ON p.nconst = n.nconst
+WHERE p.category = 'director'
+GROUP BY n.nconst, n.primaryName
 ORDER BY movie_count DESC
 LIMIT 10;
 
